@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://drj25iutgcvp8"]
 
 [ext_resource type="PackedScene" uid="uid://roba353k0vx2" path="res://player.tscn" id="1_skvo4"]
-[ext_resource type="Script" uid="uid://boyaqq5un4wj6" path="res://marker_2d-test.gd" id="2_6mdy7"]
+
+[sub_resource type="GDScript" id="GDScript_skvo4"]
+script/source = "extends Marker2D
+"
 
 [node name="test-niko" type="Node2D" unique_id=1741332743]
 
@@ -10,7 +13,7 @@ position = Vector2(332, 221)
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=547733102]
 position = Vector2(567, 129)
-script = ExtResource("2_6mdy7")
+script = SubResource("GDScript_skvo4")
 
 [node name="Timer" type="Timer" parent="." unique_id=1090844580]
 wait_time = 2.0

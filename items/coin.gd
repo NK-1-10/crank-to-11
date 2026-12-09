@@ -36,4 +36,14 @@ func _on_body_entered(body: Node2D) -> void:
 		pick_up()
 		queue_free()
 		
+
+ # -------------------------------------------------------coins appearing
+#var coin = preload("res://items/coin.tscn")
+
+#func _on_timer_timeout() -> void:
+	#var new_coin = coin.instantiate()
+	#new_coin.global_position = global_position
+	#get_parent().add_child.call_deferred(new_coin)
+	
+	
 	

@@ -1,0 +1,21 @@
+extends Node2D
+var canPressE = false
+
+func _ready() -> void:
+	$E.visible = false
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("e") and canPressE:
+		print('shop')
+
+
+#---- shop 
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	if body.is_in_group('player'):
+		canPressE = false ; $E.visible = false
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group('player'):
+		canPressE = true ; $E.visible = true

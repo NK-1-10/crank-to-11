@@ -1,13 +1,48 @@
 [gd_scene format=3 uid="uid://fyhgmdtelw2v"]
 
+[ext_resource type="Script" uid="uid://sx4dhurm10ii" path="res://main scene/main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://roba353k0vx2" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://d31f6ed1jnj23" path="res://assets/e.PNG" id="3_h2yge"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
+radius = 146.00342
 
 [node name="main" type="Node2D" unique_id=757047963]
+script = ExtResource("1_0xm2m")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1622812502]
-offset_right = 1142.0
-offset_bottom = 641.0
+offset_left = -923.0
+offset_top = -789.0
+offset_right = 1855.0
+offset_bottom = 1552.0
 color = Color(0.40546998, 0.58836776, 0.62779003, 1)
+
+[node name="totallyACloud" type="ColorRect" parent="." unique_id=938551213]
+offset_left = 494.0
+offset_top = 182.0
+offset_right = 782.0
+offset_bottom = 214.0
+
+[node name="Area2D" type="Area2D" parent="." unique_id=552650201]
+
+[node name="totallyAShop" type="ColorRect" parent="Area2D" unique_id=107917681]
+offset_left = 715.0
+offset_top = 101.0
+offset_right = 811.0
+offset_bottom = 186.0
+color = Color(0.8666667, 0.84705883, 0.17254902, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1751478410]
+position = Vector2(754, 131)
+shape = SubResource("CircleShape2D_ig7tw")
 
 [node name="player" parent="." unique_id=1922053208 instance=ExtResource("1_ig7tw")]
 position = Vector2(120, 88)
+
+[node name="E" type="Sprite2D" parent="." unique_id=2010382591]
+position = Vector2(689, 104)
+scale = Vector2(1.734375, 1.734375)
+texture = ExtResource("3_h2yge")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
