@@ -4,8 +4,6 @@ extends CanvasLayer
 func _ready() -> void:
 	shop.position = Vector2(1190, 0)
 	Signals.shop_move.connect(move)
-	
-var shop_end = Vector2(730, 0)
 
 func move(where):
 	var n
