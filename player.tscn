@@ -53,3 +53,12 @@ shape = SubResource("RectangleShape2D_sh265")
 sprite_frames = SubResource("SpriteFrames_1jxqw")
 autoplay = "default"
 frame_progress = 0.5267199
+
+[node name="actionCooldown" type="Timer" parent="." unique_id=599473990]
+one_shot = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1104832694]
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+
+[connection signal="timeout" from="actionCooldown" to="." method="_on_action_cooldown_timeout"]

@@ -40,10 +40,6 @@ shape = SubResource("CircleShape2D_ig7tw")
 position = Vector2(120, 88)
 scale = Vector2(1.7, 1.7)
 
-[node name="Camera2D" type="Camera2D" parent="player" unique_id=1175588634]
-position_smoothing_enabled = true
-position_smoothing_speed = 2.0
-
 [node name="E" type="Sprite2D" parent="." unique_id=2010382591]
 position = Vector2(689, 104)
 scale = Vector2(1.734375, 1.734375)

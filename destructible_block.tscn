@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ih5wqwcsweij"]
+
+[ext_resource type="Script" uid="uid://bvfctrttl1mai" path="res://destructible_block.gd" id="1_2obw1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvapc"]
+size = Vector2(48, 48)
+
+[node name="destructibleBlock" type="Area2D" unique_id=1937307500 groups=["enemy"]]
+script = ExtResource("1_2obw1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=461929370]
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+color = Color(0.9574507, 0.7420199, 0.63256484, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=830950405]
+shape = SubResource("RectangleShape2D_jvapc")
