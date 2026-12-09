@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*uid://dg83j8aufea6s"
+Signals="*uid://ddfysikvdip3h"
 
 [display]
 

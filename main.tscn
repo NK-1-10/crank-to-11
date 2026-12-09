@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://d31f6ed1jnj23" path="res://assets/e.PNG" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://c6dbjb5w2dhhw" path="res://assets/cloud1.PNG" id="5_7mycd"]
 [ext_resource type="Texture2D" uid="uid://bsuw6t38ofyef" path="res://assets/cloud2.PNG" id="6_272bh"]
+[ext_resource type="Texture2D" uid="uid://iuw88bd3deqj" path="res://assets/paper.PNG" id="7_272bh"]
+[ext_resource type="Script" uid="uid://bipx0ood61633" path="res://main scene/ui.gd" id="7_kek77"]
+[ext_resource type="Texture2D" uid="uid://b7aflf8pbihvn" path="res://assets/x.PNG" id="8_5vw27"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
 radius = 268.00186
@@ -70,5 +73,48 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_lquwl")
 
+[node name="UI" type="CanvasLayer" parent="." unique_id=2090205429]
+script = ExtResource("7_kek77")
+
+[node name="Cloud2" type="Sprite2D" parent="UI" unique_id=944988566]
+texture_filter = 2
+position = Vector2(272, 612)
+rotation = 0.07192132
+scale = Vector2(4.659375, 3.3124995)
+texture = ExtResource("6_272bh")
+
+[node name="Cloud1" type="Sprite2D" parent="UI" unique_id=379045904]
+texture_filter = 2
+position = Vector2(761.00006, 598.5)
+scale = Vector2(4.9791665, 4.9791665)
+texture = ExtResource("5_7mycd")
+
+[node name="Cloud3" type="Sprite2D" parent="UI" unique_id=837075202]
+texture_filter = 2
+position = Vector2(1103, 626)
+scale = Vector2(3.8984375, 3.0937514)
+texture = ExtResource("6_272bh")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="UI" unique_id=255721647]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -422.0
+offset_right = 38.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("7_272bh")
+
+[node name="X" type="TextureButton" parent="UI/NinePatchRect" unique_id=724885246]
+layout_mode = 0
+offset_left = -31.999992
+offset_top = 471.0
+offset_right = 32.000008
+offset_bottom = 535.0
+scale = Vector2(2.53125, 2.53125)
+texture_normal = ExtResource("8_5vw27")
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="UI/NinePatchRect/X" to="UI" method="_on_x_pressed"]
