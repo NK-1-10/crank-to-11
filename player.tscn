@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
 size = Vector2(32, 32)
 
-[node name="player" type="CharacterBody2D" unique_id=1922053208]
+[node name="player" type="CharacterBody2D" unique_id=1922053208 groups=["player"]]
 script = ExtResource("1_4flbx")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=202423022]

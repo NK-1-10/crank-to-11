@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://drj25iutgcvp8"]
+
+[ext_resource type="PackedScene" uid="uid://roba353k0vx2" path="res://player.tscn" id="1_skvo4"]
+[ext_resource type="Script" uid="uid://boyaqq5un4wj6" path="res://marker_2d-test.gd" id="2_6mdy7"]
+
+[node name="test-niko" type="Node2D" unique_id=1741332743]
+
+[node name="player" parent="." unique_id=1922053208 instance=ExtResource("1_skvo4")]
+position = Vector2(332, 221)
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=547733102]
+position = Vector2(567, 129)
+script = ExtResource("2_6mdy7")
+
+[node name="Timer" type="Timer" parent="." unique_id=1090844580]
+wait_time = 2.0
+autostart = true
+
+[node name="Label" type="Label" parent="." unique_id=158245029]
+offset_left = 310.0
+offset_top = 105.0
+offset_right = 350.0
+offset_bottom = 128.0
+
+[connection signal="timeout" from="Timer" to="Marker2D" method="_on_timer_timeout"]
