@@ -1,22 +1,21 @@
 [gd_scene format=3 uid="uid://hmr6iwuf4n01"]
 
 [ext_resource type="Script" uid="uid://beoel7gahs3iv" path="res://lightning_bolt.gd" id="1_pdcr8"]
+[ext_resource type="Texture2D" uid="uid://b245ephwgtxcp" path="res://assets/bolt.PNG" id="2_0dcdy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jivjc"]
-size = Vector2(16, 16)
+size = Vector2(26, 13)
 
 [node name="lightningBolt" type="CharacterBody2D" unique_id=1931530926]
 script = ExtResource("1_pdcr8")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2114978296]
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=988304026]
+texture = ExtResource("2_0dcdy")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1489545812]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=652129955]
+position = Vector2(2, -2.5)
 shape = SubResource("RectangleShape2D_jivjc")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

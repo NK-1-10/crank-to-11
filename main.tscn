@@ -2,38 +2,50 @@
 
 [ext_resource type="Script" uid="uid://sx4dhurm10ii" path="res://main scene/main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://roba353k0vx2" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://c0oephqtqc5qg" path="res://assets/shop.PNG" id="2_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://d31f6ed1jnj23" path="res://assets/e.PNG" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://c6dbjb5w2dhhw" path="res://assets/cloud1.PNG" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bsuw6t38ofyef" path="res://assets/cloud2.PNG" id="6_272bh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
-radius = 146.00342
+radius = 268.00186
+
+[sub_resource type="Gradient" id="Gradient_1bvp3"]
+offsets = PackedFloat32Array(0, 0.5391566, 0.9909639)
+colors = PackedColorArray(0.45440805, 0.6534207, 0.9222524, 1, 0.41164464, 0.57210946, 0.87862796, 1, 0.46898663, 0.7724356, 0.9795485, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lquwl"]
+gradient = SubResource("Gradient_1bvp3")
+fill_from = Vector2(0.4978261, 0)
+fill_to = Vector2(0.51521736, 1)
 
 [node name="main" type="Node2D" unique_id=757047963]
 script = ExtResource("1_0xm2m")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1622812502]
-offset_left = -923.0
-offset_top = -789.0
-offset_right = 1855.0
-offset_bottom = 1552.0
-color = Color(0.40546998, 0.58836776, 0.62779003, 1)
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1982540931]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(800, 0)
+autoscroll = Vector2(-20, -20)
 
-[node name="totallyACloud" type="ColorRect" parent="." unique_id=938551213]
-offset_left = 494.0
-offset_top = 182.0
-offset_right = 782.0
-offset_bottom = 214.0
+[node name="Cloud1" type="Sprite2D" parent="Parallax2D" unique_id=2116428040]
+position = Vector2(78, 678)
+scale = Vector2(2, 2)
+texture = ExtResource("5_7mycd")
+
+[node name="Cloud2" type="Sprite2D" parent="Parallax2D" unique_id=74470816]
+position = Vector2(377, 397)
+scale = Vector2(2, 2)
+texture = ExtResource("6_272bh")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=552650201]
 
-[node name="totallyAShop" type="ColorRect" parent="Area2D" unique_id=107917681]
-offset_left = 715.0
-offset_top = 101.0
-offset_right = 811.0
-offset_bottom = 186.0
-color = Color(0.8666667, 0.84705883, 0.17254902, 1)
+[node name="Shop" type="Sprite2D" parent="Area2D" unique_id=1373447648]
+position = Vector2(795, 92)
+scale = Vector2(2, 2)
+texture = ExtResource("2_1bvp3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1751478410]
-position = Vector2(754, 131)
+position = Vector2(816, 112)
 shape = SubResource("CircleShape2D_ig7tw")
 
 [node name="player" parent="." unique_id=1922053208 instance=ExtResource("1_ig7tw")]
@@ -41,9 +53,22 @@ position = Vector2(120, 88)
 scale = Vector2(1.7, 1.7)
 
 [node name="E" type="Sprite2D" parent="." unique_id=2010382591]
-position = Vector2(689, 104)
+position = Vector2(663, 41.000008)
 scale = Vector2(1.734375, 1.734375)
 texture = ExtResource("3_h2yge")
+
+[node name="sky" type="CanvasLayer" parent="." unique_id=488374572]
+layer = -10
+
+[node name="TextureRect" type="TextureRect" parent="sky" unique_id=933455992]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_lquwl")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
