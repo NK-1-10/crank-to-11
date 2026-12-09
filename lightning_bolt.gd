@@ -1,0 +1,15 @@
+extends CharacterBody2D
+
+
+func _physics_process(delta: float) -> void:
+	move_and_slide()
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if(!area.is_in_group("enemy") && !area.get_parent().is_in_group("enemy")): return
+	if(area.has_method("dmg")):
+		area.dmg()
+	elif(area.get_parent().has_method("dmg")):
+		area.get_parent().dmg()
+	else:
+		print("Enemy area: " + str(area) + " does not contain dmg function")
