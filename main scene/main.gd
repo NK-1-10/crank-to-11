@@ -20,3 +20,7 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group('player'):
 		canPressE = true ; $E.visible = true
+
+
+func _on_pause_pressed() -> void:
+	pass # Replace with function body.

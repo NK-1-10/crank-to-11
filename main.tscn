@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://iuw88bd3deqj" path="res://assets/paper.PNG" id="7_272bh"]
 [ext_resource type="Script" uid="uid://bipx0ood61633" path="res://main scene/ui.gd" id="7_kek77"]
 [ext_resource type="Texture2D" uid="uid://b7aflf8pbihvn" path="res://assets/x.PNG" id="8_5vw27"]
+[ext_resource type="Texture2D" uid="uid://vhkaq4l2c42g" path="res://assets/pause.PNG" id="10_4c57u"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
 radius = 268.00186
@@ -74,6 +75,7 @@ grow_vertical = 2
 texture = SubResource("GradientTexture2D_lquwl")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2090205429]
+process_mode = 3
 script = ExtResource("7_kek77")
 
 [node name="Cloud2" type="Sprite2D" parent="UI" unique_id=944988566]
@@ -115,6 +117,16 @@ offset_bottom = 535.0
 scale = Vector2(2.53125, 2.53125)
 texture_normal = ExtResource("8_5vw27")
 
+[node name="pause" type="TextureButton" parent="UI" unique_id=1934720312]
+process_mode = 3
+offset_left = 56.0
+offset_top = 38.0
+offset_right = 120.0
+offset_bottom = 102.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("10_4c57u")
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="pressed" from="UI/NinePatchRect/X" to="UI" method="_on_x_pressed"]
+[connection signal="pressed" from="UI/pause" to="UI" method="_on_pause_pressed"]
