@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://c12hrpphk3hud"]
+
+[ext_resource type="Texture2D" uid="uid://iuw88bd3deqj" path="res://assets/paper.PNG" id="1_7vrkn"]
+[ext_resource type="Script" uid="uid://jck5u2uvdnxt" path="res://main_menu.gd" id="1_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://diwla77mka45h" path="res://assets/gods.PNG" id="2_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://b245ephwgtxcp" path="res://assets/bolt.PNG" id="4_jix8l"]
+
+[sub_resource type="Gradient" id="Gradient_1bvp3"]
+offsets = PackedFloat32Array(0, 0.5391566, 0.9909639)
+colors = PackedColorArray(0.45440805, 0.6534207, 0.9222524, 1, 0.41164464, 0.57210946, 0.87862796, 1, 0.46898663, 0.7724356, 0.9795485, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rhts7"]
+gradient = SubResource("Gradient_1bvp3")
+fill_from = Vector2(0.4978261, 0)
+fill_to = Vector2(0.51521736, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu7sn"]
+atlas = ExtResource("2_7vrkn")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jix8l"]
+atlas = ExtResource("2_7vrkn")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glbon"]
+atlas = ExtResource("2_7vrkn")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlkkf"]
+atlas = ExtResource("2_7vrkn")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qe12f"]
+animations = [{
+"frames": [{
+"duration": 0.95,
+"texture": SubResource("AtlasTexture_fu7sn")
+}, {
+"duration": 0.95,
+"texture": SubResource("AtlasTexture_jix8l")
+}, {
+"duration": 0.95,
+"texture": SubResource("AtlasTexture_glbon")
+}, {
+"duration": 0.95,
+"texture": SubResource("AtlasTexture_nlkkf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="main-menu" type="CanvasLayer" unique_id=1426623899]
+script = ExtResource("1_fu7sn")
+
+[node name="sky" type="CanvasLayer" parent="." unique_id=2099604108]
+layer = -10
+
+[node name="TextureRect" type="TextureRect" parent="sky" unique_id=760272352]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_rhts7")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1598511733]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -557.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = -9.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("1_7vrkn")
+
+[node name="zeus" type="AnimatedSprite2D" parent="." unique_id=400805488]
+position = Vector2(217, 436)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_qe12f")
+autoplay = "default"
+
+[node name="name" type="Label" parent="." unique_id=872157424]
+offset_left = 47.0
+offset_top = 62.0
+offset_right = 659.0
+offset_bottom = 172.0
+theme_override_font_sizes/font_size = 65
+text = "Game Name Here"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=307397120]
+anchors_preset = -1
+anchor_right = 0.335
+anchor_bottom = 0.29700002
+offset_left = 691.0
+offset_top = 137.0
+offset_right = 562.07996
+offset_bottom = 295.544
+theme_override_constants/separation = 120
+
+[node name="start" type="Button" parent="VBoxContainer" unique_id=2125644998]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Start"
+
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=1606959231]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Settings"
+
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=551664641]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "quit
+"
+
+[node name="Bolt" type="Sprite2D" parent="." unique_id=446940001]
+position = Vector2(596, 395.00006)
+rotation = -0.12558497
+scale = Vector2(7, 7)
+texture = ExtResource("4_jix8l")
+
+[connection signal="mouse_entered" from="VBoxContainer/start" to="." method="_on_start_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/start" to="." method="_on_start_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/start" to="." method="_on_start_pressed"]

@@ -1,9 +1,17 @@
 extends CanvasLayer
 @onready var shop = $NinePatchRect
+@onready var boltStart = $Bolt
 
 func _ready() -> void:
 	shop.position = Vector2(1190, 0)
 	Signals.shop_move.connect(move)
+	boltStart.scale = Vector2(300, 300)
+	boltStart.position = Vector2(596, 395)
+	var tween = create_tween()
+	tween.tween_property(boltStart, "position", Vector2(-222, 829), 0.6)
+	var tween2 = create_tween()
+	tween2.tween_property(boltStart, "scale", Vector2(7, 7), 0.6)
+	
 	
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("pause"):
