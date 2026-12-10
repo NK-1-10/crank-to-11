@@ -120,11 +120,87 @@ text = "quit
 "
 
 [node name="Bolt" type="Sprite2D" parent="." unique_id=446940001]
-position = Vector2(596, 395.00006)
+position = Vector2(124, -318)
 rotation = -0.12558497
 scale = Vector2(7, 7)
 texture = ExtResource("4_jix8l")
 
+[node name="settings" type="NinePatchRect" parent="." unique_id=1458157075]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 275.0
+offset_top = -45.0
+offset_right = 711.74
+offset_bottom = 226.58435
+grow_horizontal = 0
+grow_vertical = 2
+rotation = 1.5707964
+texture = ExtResource("1_7vrkn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="settings" unique_id=1087585405]
+layout_mode = 0
+offset_left = 86.00003
+offset_top = 709.0
+offset_right = 310.00003
+offset_bottom = 897.0
+rotation = 4.712389
+
+[node name="SFX" type="Label" parent="settings/VBoxContainer" unique_id=39087747]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "SFX volume"
+
+[node name="fsxslider" type="HSlider" parent="settings/VBoxContainer/SFX" unique_id=603029595]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 0
+offset_left = 227.0
+offset_top = 12.999995
+offset_right = 327.0
+offset_bottom = 37.999996
+
+[node name="Master" type="Label" parent="settings/VBoxContainer" unique_id=597628092]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Master volume"
+
+[node name="masterslider" type="HSlider" parent="settings/VBoxContainer/Master" unique_id=2038283512]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 0
+offset_left = 227.0
+offset_top = 12.999995
+offset_right = 327.0
+offset_bottom = 37.999996
+
+[node name="shake" type="Label" parent="settings/VBoxContainer" unique_id=340571594]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Shake"
+
+[node name="shake slider" type="HSlider" parent="settings/VBoxContainer/shake" unique_id=1672372616]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 0
+offset_left = 227.0
+offset_top = 12.999995
+offset_right = 327.0
+offset_bottom = 37.999996
+
+[node name="CheckBox" type="CheckBox" parent="settings/VBoxContainer" unique_id=351459088]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.2903535, 0.2903535, 0.29035345, 1)
+theme_override_constants/icon_max_width = 40
+theme_override_font_sizes/font_size = 30
+text = "Tutorial/intro"
+
 [connection signal="mouse_entered" from="VBoxContainer/start" to="." method="_on_start_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer/start" to="." method="_on_start_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
