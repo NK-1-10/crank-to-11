@@ -61,3 +61,8 @@ func _on_settings_pressed() -> void:
 		tween.tween_property(settingsScroll, "size", Vector2(435.74, 1026.431), 0.5)
 		tween2.tween_property(settings, "position", Vector2(86, 700), 0.5)
 	settingsOpen = !settingsOpen
+
+func _on_check_box_toggled(toggled_on: bool) -> void:
+	if toggled_on :
+		Global.play_tutorial = false
+	else: Global.play_tutorial = true

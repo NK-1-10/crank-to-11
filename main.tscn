@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://b7aflf8pbihvn" path="res://assets/x.PNG" id="8_5vw27"]
 [ext_resource type="Texture2D" uid="uid://vhkaq4l2c42g" path="res://assets/pause.PNG" id="10_4c57u"]
 [ext_resource type="Texture2D" uid="uid://b245ephwgtxcp" path="res://assets/bolt.PNG" id="11_efxa6"]
+[ext_resource type="Texture2D" uid="uid://diwla77mka45h" path="res://assets/gods.PNG" id="12_dg77c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
 radius = 268.00186
@@ -23,6 +24,42 @@ colors = PackedColorArray(0.45440805, 0.6534207, 0.9222524, 1, 0.41164464, 0.572
 gradient = SubResource("Gradient_4c57u")
 fill_from = Vector2(0.4978261, 0)
 fill_to = Vector2(0.51521736, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycdy4"]
+atlas = ExtResource("12_dg77c")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w48qg"]
+atlas = ExtResource("12_dg77c")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vivmo"]
+atlas = ExtResource("12_dg77c")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
+atlas = ExtResource("12_dg77c")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yaehf"]
+animations = [{
+"frames": [{
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_ycdy4")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_w48qg")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_vivmo")
+}, {
+"duration": 0.9,
+"texture": SubResource("AtlasTexture_2cqfq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="main" type="Node2D" unique_id=757047963]
 script = ExtResource("1_0xm2m")
@@ -131,6 +168,16 @@ texture_normal = ExtResource("10_4c57u")
 position = Vector2(-205.99998, 388)
 scale = Vector2(7, 7)
 texture = ExtResource("11_efxa6")
+
+[node name="above" type="CanvasLayer" parent="." unique_id=1358272345]
+
+[node name="hera" type="AnimatedSprite2D" parent="above" unique_id=937951295]
+z_index = 1
+position = Vector2(600, 200)
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_yaehf")
+autoplay = "default"
+frame_progress = 0.0025781237
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
