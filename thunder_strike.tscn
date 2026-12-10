@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bys66y0b1wd2t"]
+
+[ext_resource type="Script" uid="uid://btl8tfe0l122l" path="res://thunder_strike.gd" id="1_qtr22"]
+
+[node name="ThunderStrike" type="Area2D" unique_id=512176835]
+script = ExtResource("1_qtr22")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
