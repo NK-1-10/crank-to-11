@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://vhkaq4l2c42g" path="res://assets/pause.PNG" id="10_4c57u"]
 [ext_resource type="Texture2D" uid="uid://b245ephwgtxcp" path="res://assets/bolt.PNG" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://diwla77mka45h" path="res://assets/gods.PNG" id="12_dg77c"]
+[ext_resource type="PackedScene" uid="uid://fm3gjwxo33ho" path="res://enemy.tscn" id="13_ycdy4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
 radius = 268.00186
@@ -178,6 +179,9 @@ scale = Vector2(1.8, 1.8)
 sprite_frames = SubResource("SpriteFrames_yaehf")
 autoplay = "default"
 frame_progress = 0.0025781237
+
+[node name="enemy" parent="." unique_id=1923952185 instance=ExtResource("13_ycdy4")]
+position = Vector2(4, 373)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
