@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-
 const speed = 60
 const deceleration = 30
 const maxSpeed = 200

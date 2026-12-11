@@ -2,12 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bcc3nfco2bcyd" path="res://spawner.gd" id="1_ttk4a"]
 [ext_resource type="PackedScene" uid="uid://fm3gjwxo33ho" path="res://enemy.tscn" id="2_mcln3"]
+[ext_resource type="Texture2D" uid="uid://ffqsag8x7jmt" path="res://assets/coins.PNG" id="3_mcln3"]
 
 [node name="spawner" type="Node2D" unique_id=1858827683]
 script = ExtResource("1_ttk4a")
 Enemy = ExtResource("2_mcln3")
 
 [node name="Timer" type="Timer" parent="." unique_id=1942906444]
+wait_time = 5.0
 autostart = true
+
+[node name="Coins" type="Sprite2D" parent="." unique_id=370289128]
+texture = ExtResource("3_mcln3")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
