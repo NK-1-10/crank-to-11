@@ -49,6 +49,10 @@ script = ExtResource("1_4gyqm")
 scale = Vector2(0.9980469, 1)
 sprite_frames = SubResource("SpriteFrames_3yqyl")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=772445497]
-position = Vector2(5, 0.5)
+[node name="Area2D" type="Area2D" parent="." unique_id=607457140]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=772445497]
+position = Vector2(-1, -1)
 shape = SubResource("RectangleShape2D_iifgy")
+
+[connection signal="child_entered_tree" from="Area2D/CollisionShape2D" to="." method="_on_collision_shape_2d_child_entered_tree"]

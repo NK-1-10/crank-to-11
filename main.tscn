@@ -10,9 +10,17 @@
 [ext_resource type="Script" uid="uid://bipx0ood61633" path="res://main scene/ui.gd" id="7_kek77"]
 [ext_resource type="Texture2D" uid="uid://b7aflf8pbihvn" path="res://assets/x.PNG" id="8_5vw27"]
 [ext_resource type="Texture2D" uid="uid://vhkaq4l2c42g" path="res://assets/pause.PNG" id="10_4c57u"]
+<<<<<<< Updated upstream
 [ext_resource type="Texture2D" uid="uid://b245ephwgtxcp" path="res://assets/bolt.PNG" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://diwla77mka45h" path="res://assets/gods.PNG" id="12_dg77c"]
+<<<<<<< Updated upstream
 [ext_resource type="PackedScene" uid="uid://fm3gjwxo33ho" path="res://enemy.tscn" id="13_ycdy4"]
+[ext_resource type="PackedScene" uid="uid://cjawx1i4lwsop" path="res://spawner.tscn" id="14_w48qg"]
+=======
+=======
+[ext_resource type="PackedScene" uid="uid://cjawx1i4lwsop" path="res://spawner.tscn" id="11_efxa6"]
+>>>>>>> Stashed changes
+>>>>>>> Stashed changes
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
 radius = 268.00186
@@ -165,6 +173,7 @@ offset_bottom = 102.0
 scale = Vector2(2, 2)
 texture_normal = ExtResource("10_4c57u")
 
+<<<<<<< Updated upstream
 [node name="Bolt" type="Sprite2D" parent="UI" unique_id=1300529926]
 position = Vector2(-205.99998, 388)
 scale = Vector2(7, 7)
@@ -179,9 +188,16 @@ scale = Vector2(1.8, 1.8)
 sprite_frames = SubResource("SpriteFrames_yaehf")
 autoplay = "default"
 frame_progress = 0.0025781237
+=======
+[node name="spawner" parent="." unique_id=1858827683 instance=ExtResource("11_efxa6")]
+position = Vector2(63, 515)
+>>>>>>> Stashed changes
 
 [node name="enemy" parent="." unique_id=1923952185 instance=ExtResource("13_ycdy4")]
 position = Vector2(4, 373)
+
+[node name="spawner" parent="." unique_id=1858827683 instance=ExtResource("14_w48qg")]
+position = Vector2(145, 501)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

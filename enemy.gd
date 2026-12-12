@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: int = 160
+@export var speed: int = 100
 @export var health: int = 5
 @onready var player = get_tree().get_first_node_in_group("player")
 @onready var ghost = $baddies
@@ -15,3 +15,16 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	if velocity.x != 0:
 		ghost.flip_h = velocity.x < 0
+
+func dmg(dmg: int) -> void:
+	health = health - dmg
+	print(health)
+	if health <= 0:
+		die()
+
+func die() -> void:
+	queue_free()
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	dmg(1)
