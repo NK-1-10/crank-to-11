@@ -5,6 +5,8 @@ const deceleration = 30
 const maxSpeed = 200
 @export var boltSpeed = 200
 
+@onready var cooldownUI = $cooldownUI
+
 var onCooldown = false
 var powers = ["thunder", "ray", "helper"]
 var powerCooldowns = [false, false, false]
@@ -49,9 +51,13 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("Q"):
 		usePower(0)
+	if event.is_action_pressed("R"):
+		usePower(1)
 
 func usePower(powerID):
 	if(powerCooldowns[powerID] == true): return
+	
+	cooldownUI.powerCooldown(powerID, 1)
 	
 	powerCooldowns[powerID] = true
 	call(powers[powerID], powerID)
@@ -69,8 +75,21 @@ func thunder(powerID):
 	
 	powerCooldowns[powerID] = false
 
+var rayScene = preload("res://lightning_beam.tscn")
+
+func ray(powerID):
+	var newRay = rayScene.instantiate()
+	get_parent().add_child(newRay)
+	newRay.global_position = global_position
+	newRay.shoot(1)
+	
+	await get_tree().create_timer(1).timeout
+	
+	powerCooldowns[powerID] = false
+
 func startCooldown(time):
 	$actionCooldown.start(time)
+	cooldownUI.mainCooldown(time)
 
 func _on_action_cooldown_timeout() -> void:
 	onCooldown = false

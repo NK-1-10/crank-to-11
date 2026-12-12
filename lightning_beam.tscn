@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ddbn5ug8ji2ag"]
+
+[ext_resource type="Script" uid="uid://bb0f3p14t82x6" path="res://lightning_beam.gd" id="1_om2cl"]
+
+[sub_resource type="Gradient" id="Gradient_cufb3"]
+colors = PackedColorArray(0.9254902, 0.83137256, 0.20392157, 1, 1, 0.8784314, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3emhd"]
+size = Vector2(1012, 48)
+
+[node name="lightningBeam" type="Area2D" unique_id=1990097763]
+z_index = -1
+script = ExtResource("1_om2cl")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1830421492]
+modulate = Color(1, 1, 1, 0.78431374)
+points = PackedVector2Array(0, 0, 1000, 0)
+width = 50.0
+default_color = Color(1, 1, 0.53333336, 1)
+gradient = SubResource("Gradient_cufb3")
+texture_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1736440486]
+position = Vector2(502, 0)
+shape = SubResource("RectangleShape2D_3emhd")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

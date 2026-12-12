@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://de6000w3c8k5n" path="res://player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://bfgtxhb6fmo5u" path="res://assets/zeus.PNG" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://duk4jqf5uwa28" path="res://cooldown_ui.gd" id="3_i3pqv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
 size = Vector2(117, 115)
@@ -42,6 +43,14 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i3pqv"]
+bg_color = Color(1, 1, 1, 0.78431374)
+
+[sub_resource type="LabelSettings" id="LabelSettings_onrkg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_onrkg"]
+bg_color = Color(1, 1, 1, 1)
+
 [node name="player" type="CharacterBody2D" unique_id=1922053208 groups=["player"]]
 script = ExtResource("1_4flbx")
 
@@ -59,5 +68,72 @@ one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1104832694]
 position_smoothing_enabled = true
+
+[node name="cooldownUI" type="CanvasLayer" parent="." unique_id=1308673797]
+script = ExtResource("3_i3pqv")
+
+[node name="power0" type="Panel" parent="cooldownUI" unique_id=1620971025]
+offset_left = 480.0
+offset_top = 512.0
+offset_right = 544.0
+offset_bottom = 576.0
+
+[node name="Panel" type="Panel" parent="cooldownUI/power0" unique_id=1043086765]
+visible = false
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset = Vector2(0, 64)
+theme_override_styles/panel = SubResource("StyleBoxFlat_i3pqv")
+
+[node name="Label" type="Label" parent="cooldownUI/power0" unique_id=1090992510]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 40.0
+offset_right = 64.0
+offset_bottom = 63.0
+text = "Q"
+label_settings = SubResource("LabelSettings_onrkg")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="power1" type="Panel" parent="cooldownUI" unique_id=1042517072]
+offset_left = 608.0
+offset_top = 512.0
+offset_right = 672.0
+offset_bottom = 576.0
+
+[node name="Panel" type="Panel" parent="cooldownUI/power1" unique_id=585008929]
+visible = false
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+pivot_offset = Vector2(0, 64)
+theme_override_styles/panel = SubResource("StyleBoxFlat_i3pqv")
+
+[node name="Label2" type="Label" parent="cooldownUI/power1" unique_id=1479638874]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 40.0
+offset_right = 64.0
+offset_bottom = 63.0
+text = "R"
+label_settings = SubResource("LabelSettings_onrkg")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="cooldown" type="Panel" parent="cooldownUI" unique_id=393434297]
+visible = false
+offset_left = 128.0
+offset_top = 600.0
+offset_right = 1024.0
+offset_bottom = 616.0
+
+[node name="Panel" type="Panel" parent="cooldownUI/cooldown" unique_id=443516537]
+layout_mode = 0
+offset_right = 896.0
+offset_bottom = 16.0
+pivot_offset = Vector2(448, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_onrkg")
 
 [connection signal="timeout" from="actionCooldown" to="." method="_on_action_cooldown_timeout"]
