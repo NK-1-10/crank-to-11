@@ -6,6 +6,8 @@ const maxSpeed = 200
 @export var boltSpeed = 200
 
 var onCooldown = false
+var powers = ["thunder", "ray", "helper"]
+var powerCooldowns = [false, false, false]
 
 
 func _physics_process(delta: float) -> void:
@@ -44,6 +46,28 @@ func _input(event: InputEvent) -> void:
 		newBolt.velocity = newBolt.global_position.direction_to(mousePos) * boltSpeed
 		get_parent().add_child(newBolt)
 		startCooldown(0.3)
+	
+	if event.is_action_pressed("Q"):
+		usePower(0)
+
+func usePower(powerID):
+	if(powerCooldowns[powerID] == true): return
+	
+	powerCooldowns[powerID] = true
+	call(powers[powerID], powerID)
+
+var thunderScene = preload("res://thunder_strike.tscn")
+
+func thunder(powerID):
+	var newThunderScene = thunderScene.instantiate()
+	var globalMousePos = get_global_mouse_position()
+	newThunderScene.global_position = globalMousePos
+	get_parent().add_child(newThunderScene)
+	newThunderScene.strike(200, 1)
+	
+	await get_tree().create_timer(1).timeout
+	
+	powerCooldowns[powerID] = false
 
 func startCooldown(time):
 	$actionCooldown.start(time)

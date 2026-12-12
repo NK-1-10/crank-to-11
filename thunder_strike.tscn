@@ -2,7 +2,46 @@
 
 [ext_resource type="Script" uid="uid://btl8tfe0l122l" path="res://thunder_strike.gd" id="1_qtr22"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qtr22"]
+load_path = "res://.godot/imported/bolt.PNG-e99418d2d6e791f3a57b1a09e2851b7a.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_06xjg"]
+load_path = "res://.godot/imported/bolt.PNG-e99418d2d6e791f3a57b1a09e2851b7a.ctex"
+
+[sub_resource type="Curve" id="Curve_rldjx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8677249, 0.8567251), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
 [node name="ThunderStrike" type="Area2D" unique_id=512176835]
 script = ExtResource("1_qtr22")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=224723383]
+position = Vector2(0, -512)
+rotation = 2.0943952
+scale = Vector2(6, 6)
+texture = SubResource("CompressedTexture2D_qtr22")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1690773326]
+emitting = false
+amount = 20
+texture = SubResource("CompressedTexture2D_06xjg")
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.8
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 10.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 500.0
+linear_accel_min = -50.0
+damping_min = 50.0
+damping_max = 100.0
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_min = 0.8
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_rldjx")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
