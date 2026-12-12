@@ -29,5 +29,3 @@ func _on_area_entered(area: Area2D) -> void:
 		area.get_parent().dmg(dmg)
 	else:
 		print("Enemy area: " + str(area) + " does not contain dmg function")
-	
-	queue_free()

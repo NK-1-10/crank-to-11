@@ -42,7 +42,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iifgy"]
 size = Vector2(72, 111)
 
-[node name="enemy" type="CharacterBody2D" unique_id=1923952185]
+[node name="enemy" type="CharacterBody2D" unique_id=1923952185 groups=["enemy"]]
 script = ExtResource("1_4gyqm")
 
 [node name="baddies" type="AnimatedSprite2D" parent="." unique_id=794631638]
@@ -54,5 +54,3 @@ sprite_frames = SubResource("SpriteFrames_3yqyl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=772445497]
 position = Vector2(-1, -1)
 shape = SubResource("RectangleShape2D_iifgy")
-
-[connection signal="child_entered_tree" from="Area2D/CollisionShape2D" to="." method="_on_collision_shape_2d_child_entered_tree"]

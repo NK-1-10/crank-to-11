@@ -18,13 +18,8 @@ func _physics_process(_delta: float) -> void:
 
 func dmg(dmg: int) -> void:
 	health = health - dmg
-	print(health)
 	if health <= 0:
 		die()
 
 func die() -> void:
 	queue_free()
-
-
-func _on_area_2d_body_entered(body: Node2D) -> void:
-	dmg(1)
