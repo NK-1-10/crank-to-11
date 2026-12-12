@@ -4,20 +4,20 @@
 [ext_resource type="Texture2D" uid="uid://b245ephwgtxcp" path="res://assets/bolt.PNG" id="2_0dcdy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jivjc"]
-size = Vector2(26, 13)
+size = Vector2(44, 20)
 
 [node name="lightningBolt" type="CharacterBody2D" unique_id=1931530926]
 script = ExtResource("1_pdcr8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=988304026]
+scale = Vector2(2, 2)
 texture = ExtResource("2_0dcdy")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1489545812]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=652129955]
-position = Vector2(2, -2.5)
+position = Vector2(2, -6)
 shape = SubResource("RectangleShape2D_jivjc")
-disabled = true
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
