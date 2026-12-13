@@ -12,8 +12,6 @@ func _ready() -> void:
 	$E.visible = false ; hera.position = Vector2(950, 770) 
 	txt_paper.position = Vector2(-23, 8.621) ; Signals.death.connect(dying)
 	await get_tree().create_timer(1).timeout
-	ending()   # TEST, remove later
-	return
 	if Global.play_tutorial:
 		tutorial()
 
@@ -95,6 +93,8 @@ func ending():
 		throw_time = max(throw_time * 0.85, 0.25)
 		
 func dying():
+	if dead:
+		return
 	dead = true ; $deathscreen.visible = true
 	player.process_mode = Node.PROCESS_MODE_DISABLED ; enemy.visible = false
 	enemy.process_mode = Node.PROCESS_MODE_DISABLED
