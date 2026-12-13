@@ -23,3 +23,7 @@ func dmg(dmg: int) -> void:
 
 func die() -> void:
 	queue_free()
+
+func _on_tree_exited() -> void:
+	Global.enemies -= 1
+	Global.money += randi_range(5, 20)

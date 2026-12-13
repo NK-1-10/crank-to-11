@@ -69,7 +69,7 @@ outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hs0m"]
-bg_color = Color(1, 1, 1, 1)
+bg_color = Color(0.65882355, 0.29803923, 0.2784314, 0.5882353)
 
 [node name="player" type="CharacterBody2D" unique_id=1922053208 groups=["player"]]
 script = ExtResource("1_4flbx")
@@ -208,7 +208,13 @@ offset_bottom = 64.0
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 16.0
+scale = Vector2(1e-05, 1)
 theme_override_styles/panel = SubResource("StyleBoxFlat_2hs0m")
+
+[node name="enemyTImer" type="Timer" parent="." unique_id=333966793]
+one_shot = true
+autostart = true
 
 [connection signal="timeout" from="actionCooldown" to="." method="_on_action_cooldown_timeout"]
 [connection signal="timeout" from="cooldownUI/Blahaj/Timer" to="cooldownUI" method="_on_timer_timeout"]
+[connection signal="timeout" from="enemyTImer" to="." method="_on_enemy_t_imer_timeout"]

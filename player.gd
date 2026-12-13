@@ -103,3 +103,25 @@ func startCooldown(time):
 
 func _on_action_cooldown_timeout() -> void:
 	onCooldown = false
+
+var enemyScene = preload("res://enemy.tscn")
+var enemyRespawnTime = 1
+var spawned = 0
+
+func enemiesSpawnAround():
+	var newEnemy = enemyScene.instantiate()
+	spawned += 1
+	Global.enemies += 1
+	var x = randi_range(-600, 600)
+	var ydir = randi_range(-1, 1)
+	while ydir == 0:
+		ydir = randi_range(-1, 1)
+	var y = sqrt(pow(1000, 2) - pow(x, 2)) * ydir
+	newEnemy.global_position = global_position + Vector2(x, y)
+	get_parent().add_child(newEnemy)
+	enemyRespawnTime = 1 - (spawned/1000)
+	
+	$enemyTImer.start(clamp(enemyRespawnTime, 0.002, 1))
+
+func _on_enemy_t_imer_timeout() -> void:
+	enemiesSpawnAround()

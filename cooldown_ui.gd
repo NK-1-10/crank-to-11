@@ -2,7 +2,9 @@ extends CanvasLayer
 
 func _process(delta: float) -> void:
 	$coins.text = str(Global.money) + "$"
-	$deathBar/display.scale = Vector2(500/Global.enemies, 1)
+	print(Global.enemies)
+	print(float(Global.enemies*100/150)/100)
+	$deathBar/display.scale = Vector2(float(Global.enemies*100/150)/100, 1)
 
 func _ready() -> void:
 	Signals.unlockedSkill.connect(unlockSkill)
