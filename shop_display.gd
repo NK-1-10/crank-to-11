@@ -40,3 +40,8 @@ func buyUpgrade(id, btn):
 		btn.get_child(1).text = str(prices[id]) + "$"
 	
 	setColors()
+	
+	for i in Global.levels:
+		if i < 11: return
+	
+	get_parent().get_parent().ending()

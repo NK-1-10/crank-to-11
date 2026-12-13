@@ -41,6 +41,7 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("Click"):
 		onCooldown = true
+		Sfx.playLazer()
 		var stats = UpgradeStats.stats[0][Global.levels[0]]
 		for i in stats["amount"]:
 			var mousePos = get_global_mouse_position()
@@ -70,6 +71,7 @@ func usePower(powerID):
 var thunderScene = preload("res://thunder_strike.tscn")
 
 func thunder(powerID):
+	Sfx.playAttackSFX()
 	var stats = UpgradeStats.stats[1][Global.levels[1]]
 	for i in stats["amount"]:
 		var newThunderScene = thunderScene.instantiate()
@@ -85,6 +87,7 @@ func thunder(powerID):
 var rayScene = preload("res://lightning_beam.tscn")
 
 func ray(powerID):
+	Sfx.playLazer()
 	var stats = UpgradeStats.stats[2][Global.levels[2]]
 	for i in stats["amount"]:
 		var newRay = rayScene.instantiate()
@@ -120,6 +123,9 @@ func enemiesSpawnAround():
 	newEnemy.global_position = global_position + Vector2(x, y)
 	get_parent().add_child(newEnemy)
 	enemyRespawnTime = 1 - (spawned/300)
+	
+	if Global.enemies >= 150:
+		get_parent().ending()
 	
 	$enemyTImer.start(clamp(enemyRespawnTime, 0.0002, 1))
 

@@ -27,3 +27,4 @@ func die() -> void:
 func _on_tree_exited() -> void:
 	Global.enemies -= 1
 	Global.money += randi_range(5, 20)
+	Sfx.playCash()

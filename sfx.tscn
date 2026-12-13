@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bupsbccgaeody"]
+
+[ext_resource type="Script" uid="uid://sahfp4pi485h" path="res://sfx.gd" id="1_a0u1m"]
+[ext_resource type="AudioStream" uid="uid://e3fcco6snb3x" path="res://assets/cash.mp3" id="2_ycbqo"]
+[ext_resource type="AudioStream" uid="uid://c3fkdonc8msvh" path="res://assets/lightningStrike.mp3" id="3_fd8gk"]
+[ext_resource type="AudioStream" uid="uid://bht1k4703qx8a" path="res://assets/zapLaser.mp3" id="4_yw1w6"]
+
+[node name="sfx" type="Node2D" unique_id=1239751070]
+script = ExtResource("1_a0u1m")
+
+[node name="Cash" type="AudioStreamPlayer2D" parent="." unique_id=1504762422]
+stream = ExtResource("2_ycbqo")
+volume_db = 5.0
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=2039257336]
+current = true
+
+[node name="LightningStrike" type="AudioStreamPlayer2D" parent="." unique_id=788068923]
+stream = ExtResource("3_fd8gk")
+
+[node name="ZapLaser" type="AudioStreamPlayer2D" parent="." unique_id=1209656851]
+stream = ExtResource("4_yw1w6")

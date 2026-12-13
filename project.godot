@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Global="*uid://dg83j8aufea6s"
 Signals="*uid://ddfysikvdip3h"
 UpgradeStats="*uid://cp4nd4ufikt1i"
+Sfx="*uid://bupsbccgaeody"
 
 [display]
 

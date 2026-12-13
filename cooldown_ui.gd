@@ -40,4 +40,5 @@ func powerCooldown(powerID, time):
 	insidePanel.visible = false
 
 func _on_timer_timeout() -> void:
+	Sfx.playCash()
 	Global.money += UpgradeStats.stats[3][Global.levels[3]]
