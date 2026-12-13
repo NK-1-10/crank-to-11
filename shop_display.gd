@@ -44,4 +44,4 @@ func buyUpgrade(id, btn):
 	for i in Global.levels:
 		if i < 11: return
 	
-	get_parent().get_parent().ending()
+	get_parent().get_parent().ending("win")
