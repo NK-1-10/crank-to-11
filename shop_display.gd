@@ -25,7 +25,7 @@ func setColors():
 				levelInd.get_child(x).color = Color.BLACK
 
 func buyUpgrade(id, btn):
-	#if Global.money < prices[id]: return
+	if Global.money < prices[id]: return
 	Global.money -= prices[id]
 	Global.levels[id] += 1
 	
