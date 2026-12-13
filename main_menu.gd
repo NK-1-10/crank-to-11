@@ -6,15 +6,13 @@ var boltStart = Vector2(-222, 829)
 var can_start = true
 @onready var zeus = $zeus
 @onready var bolt = $Bolt
-@onready var settingsScroll = $settings
-@onready var settings = $settings/VBoxContainer
+
 
 func _ready() -> void:
 	start_pos = zeus.global_position
 	bolt.position = boltStart
 	bolt.scale = Vector2(7, 7)
-	settingsScroll.size = Vector2(435.74, 0)
-	settings.position = Vector2(86, 0)
+
 
 func _process(delta: float) -> void:
 	time += delta
@@ -48,19 +46,6 @@ func _on_start_pressed() -> void:
 	await tween2.finished
 	get_tree().change_scene_to_file("res://main.tscn")
 
-var settingsOpen = false
-func _on_settings_pressed() -> void:
-	var tween = create_tween()
-	var tween2 = create_tween()
-	if settingsOpen:
-		can_start = true
-		tween.tween_property(settingsScroll, "size", Vector2(435.74, 0), 0.5)
-		tween2.tween_property(settings, "position", Vector2(86, 0), 0.5)
-	else: 
-		can_start = false
-		tween.tween_property(settingsScroll, "size", Vector2(435.74, 1026.431), 0.5)
-		tween2.tween_property(settings, "position", Vector2(86, 700), 0.5)
-	settingsOpen = !settingsOpen
 
 func _on_check_box_toggled(toggled_on: bool) -> void:
 	if toggled_on :

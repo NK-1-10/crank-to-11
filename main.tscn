@@ -107,9 +107,10 @@ layer = -10
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 71.0
-offset_right = 135.0
-offset_bottom = 64.0
+offset_left = -50.0
+offset_top = -16.0
+offset_right = 77.0
+offset_bottom = 108.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_lquwl")
@@ -119,6 +120,7 @@ process_mode = 3
 script = ExtResource("7_kek77")
 
 [node name="Cloud2" type="Sprite2D" parent="UI" unique_id=944988566]
+visible = false
 texture_filter = 2
 position = Vector2(272, 612)
 rotation = 0.07192132
@@ -126,12 +128,14 @@ scale = Vector2(4.659375, 3.3124995)
 texture = ExtResource("6_272bh")
 
 [node name="Cloud1" type="Sprite2D" parent="UI" unique_id=379045904]
+visible = false
 texture_filter = 2
 position = Vector2(761.00006, 598.5)
 scale = Vector2(4.9791665, 4.9791665)
 texture = ExtResource("5_7mycd")
 
 [node name="Cloud3" type="Sprite2D" parent="UI" unique_id=837075202]
+visible = false
 texture_filter = 2
 position = Vector2(1103, 626)
 scale = Vector2(3.8984375, 3.0937514)
@@ -172,14 +176,45 @@ scale = Vector2(7, 7)
 texture = ExtResource("11_efxa6")
 
 [node name="above" type="CanvasLayer" parent="." unique_id=1358272345]
+process_mode = 3
 
 [node name="hera" type="AnimatedSprite2D" parent="above" unique_id=937951295]
+process_mode = 3
 z_index = 1
 position = Vector2(600, 200)
 scale = Vector2(1.8, 1.8)
 sprite_frames = SubResource("SpriteFrames_yaehf")
 autoplay = "default"
 frame_progress = 0.0025781237
+
+[node name="NinePatchRect" type="NinePatchRect" parent="above" unique_id=1341593709]
+offset_left = -23.000092
+offset_top = 8.621431
+offset_right = 469.9999
+offset_bottom = 633.17053
+scale = Vector2(-1.0100102, 1.0324676)
+texture = ExtResource("7_272bh")
+
+[node name="who" type="Label" parent="above/NinePatchRect" unique_id=61330372]
+layout_mode = 0
+offset_left = 342.57077
+offset_top = 101.09622
+offset_right = 395.57077
+offset_bottom = 191.09622
+scale = Vector2(-2.0980783, 1.6012588)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="txt" type="Label" parent="above/NinePatchRect" unique_id=662779467]
+layout_mode = 0
+offset_left = 341.5806
+offset_top = 157.27232
+offset_right = 482.20764
+offset_bottom = 402.27234
+scale = Vector2(-2.0980783, 1.6012588)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
 
 [node name="enemy" parent="." unique_id=1923952185 instance=ExtResource("13_ycdy4")]
 position = Vector2(4, 373)
