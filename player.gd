@@ -56,6 +56,7 @@ func _input(event: InputEvent) -> void:
 
 func usePower(powerID):
 	if(powerCooldowns[powerID] == true): return
+	if(Global.levels[powerID+1] < 1): return
 	
 	cooldownUI.powerCooldown(powerID, 1)
 	

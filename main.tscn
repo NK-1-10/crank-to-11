@@ -8,11 +8,12 @@
 [ext_resource type="Texture2D" uid="uid://bsuw6t38ofyef" path="res://assets/cloud2.PNG" id="6_272bh"]
 [ext_resource type="Texture2D" uid="uid://iuw88bd3deqj" path="res://assets/paper.PNG" id="7_272bh"]
 [ext_resource type="Script" uid="uid://bipx0ood61633" path="res://main scene/ui.gd" id="7_kek77"]
-[ext_resource type="Texture2D" uid="uid://b7aflf8pbihvn" path="res://assets/x.PNG" id="8_5vw27"]
 [ext_resource type="Texture2D" uid="uid://vhkaq4l2c42g" path="res://assets/pause.PNG" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://d1krj77rww1ti" path="res://shop_display.tscn" id="10_w48qg"]
 [ext_resource type="Texture2D" uid="uid://b245ephwgtxcp" path="res://assets/bolt.PNG" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://diwla77mka45h" path="res://assets/gods.PNG" id="12_dg77c"]
 [ext_resource type="PackedScene" uid="uid://fm3gjwxo33ho" path="res://enemy.tscn" id="13_ycdy4"]
+[ext_resource type="PackedScene" uid="uid://ih5wqwcsweij" path="res://destructible_block.tscn" id="14_w48qg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ig7tw"]
 radius = 268.00186
@@ -141,32 +142,12 @@ position = Vector2(1103, 626)
 scale = Vector2(3.8984375, 3.0937514)
 texture = ExtResource("6_272bh")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="UI" unique_id=255721647]
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -422.0
-offset_right = 38.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = ExtResource("7_272bh")
-
-[node name="X" type="TextureButton" parent="UI/NinePatchRect" unique_id=724885246]
-layout_mode = 0
-offset_left = -31.999992
-offset_top = 471.0
-offset_right = 32.000008
-offset_bottom = 535.0
-scale = Vector2(2.53125, 2.53125)
-texture_normal = ExtResource("8_5vw27")
-
 [node name="pause" type="TextureButton" parent="UI" unique_id=1934720312]
 process_mode = 3
-offset_left = 56.0
-offset_top = 38.0
-offset_right = 120.0
-offset_bottom = 102.0
+offset_left = 200.0
+offset_top = 40.0
+offset_right = 264.0
+offset_bottom = 104.0
 scale = Vector2(2, 2)
 texture_normal = ExtResource("10_4c57u")
 
@@ -174,6 +155,10 @@ texture_normal = ExtResource("10_4c57u")
 position = Vector2(-205.99998, 388)
 scale = Vector2(7, 7)
 texture = ExtResource("11_efxa6")
+
+[node name="shopDisplay" parent="UI" unique_id=1986945684 instance=ExtResource("10_w48qg")]
+offset_left = -424.0
+offset_right = 36.0
 
 [node name="above" type="CanvasLayer" parent="." unique_id=1358272345]
 process_mode = 3
@@ -219,7 +204,15 @@ autowrap_mode = 3
 [node name="enemy" parent="." unique_id=1923952185 instance=ExtResource("13_ycdy4")]
 position = Vector2(4, 373)
 
+[node name="destructibleBlock" parent="." unique_id=1937307500 instance=ExtResource("14_w48qg")]
+position = Vector2(-216, 16)
+
+[node name="destructibleBlock2" parent="." unique_id=590198495 instance=ExtResource("14_w48qg")]
+position = Vector2(328, -264)
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
-[connection signal="pressed" from="UI/NinePatchRect/X" to="UI" method="_on_x_pressed"]
 [connection signal="pressed" from="UI/pause" to="UI" method="_on_pause_pressed"]
+[connection signal="pressed" from="UI/shopDisplay/X" to="UI" method="_on_x_pressed"]
+
+[editable path="UI/shopDisplay"]

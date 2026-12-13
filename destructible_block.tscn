@@ -1,19 +1,46 @@
 [gd_scene format=3 uid="uid://ih5wqwcsweij"]
 
 [ext_resource type="Script" uid="uid://bvfctrttl1mai" path="res://destructible_block.gd" id="1_2obw1"]
+[ext_resource type="Texture2D" uid="uid://dms27f0melshu" path="res://assets/could yellow coin.PNG" id="2_tc8la"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jvapc"]
-size = Vector2(48, 48)
+size = Vector2(96, 96)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jvapc"]
+load_path = "res://.godot/imported/bolt.PNG-e99418d2d6e791f3a57b1a09e2851b7a.ctex"
+
+[sub_resource type="Curve" id="Curve_s820q"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8677249, 0.8567251), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [node name="destructibleBlock" type="Area2D" unique_id=1937307500 groups=["enemy"]]
 script = ExtResource("1_2obw1")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=461929370]
-offset_left = -24.0
-offset_top = -24.0
-offset_right = 24.0
-offset_bottom = 24.0
-color = Color(0.9574507, 0.7420199, 0.63256484, 1)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=830950405]
 shape = SubResource("RectangleShape2D_jvapc")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1009706388]
+scale = Vector2(2, 2)
+texture = ExtResource("2_tc8la")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1863613007]
+emitting = false
+amount = 20
+texture = SubResource("CompressedTexture2D_jvapc")
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.8
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 10.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+linear_accel_min = -50.0
+damping_min = 50.0
+damping_max = 100.0
+angle_min = -360.0
+angle_max = 360.0
+scale_amount_min = 0.6
+scale_amount_curve = SubResource("Curve_s820q")

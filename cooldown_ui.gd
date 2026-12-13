@@ -1,5 +1,20 @@
 extends CanvasLayer
 
+func _process(delta: float) -> void:
+	$coins.text = str(Global.money) + "$"
+
+func _ready() -> void:
+	Signals.unlockedSkill.connect(unlockSkill)
+
+func unlockSkill(id):
+	if(id == 1):
+		$power0/disabled.visible = false
+	if(id == 2):
+		$power1/disabled.visible = false
+	if(id == 3):
+		$Blahaj.visible = true
+		$Blahaj/Timer.start()
+	
 
 func mainCooldown(time):
 	$cooldown.visible = true
@@ -20,3 +35,6 @@ func powerCooldown(powerID, time):
 	newTween.play()
 	await newTween.finished
 	insidePanel.visible = false
+
+func _on_timer_timeout() -> void:
+	Global.money += 10

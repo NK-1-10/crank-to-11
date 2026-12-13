@@ -2,6 +2,20 @@
 
 [ext_resource type="Texture2D" uid="uid://iuw88bd3deqj" path="res://assets/paper.PNG" id="1_m02ig"]
 [ext_resource type="Texture2D" uid="uid://b7aflf8pbihvn" path="res://assets/x.PNG" id="2_0lol8"]
+[ext_resource type="Script" uid="uid://baygc3qfytwnj" path="res://shop_display.gd" id="2_teuqg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m02ig"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0lol8"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_teuqg"]
+font_size = 8
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [node name="shopDisplay" type="NinePatchRect" unique_id=1986945684]
 anchors_preset = 11
@@ -13,6 +27,7 @@ offset_right = 38.0
 grow_horizontal = 0
 grow_vertical = 2
 texture = ExtResource("1_m02ig")
+script = ExtResource("2_teuqg")
 
 [node name="X" type="TextureButton" parent="." unique_id=678856948]
 layout_mode = 0
@@ -22,3 +37,455 @@ offset_right = 32.000008
 offset_bottom = 535.0
 scale = Vector2(2.53125, 2.53125)
 texture_normal = ExtResource("2_0lol8")
+
+[node name="0" type="Panel" parent="." unique_id=2036403015]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 104.0
+offset_right = 318.0
+offset_bottom = 192.0
+
+[node name="Label" type="Label" parent="0" unique_id=2070393715]
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 24.0
+text = "Lightning throw"
+label_settings = SubResource("LabelSettings_m02ig")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="0" unique_id=2027544262]
+anchors_preset = 0
+offset_top = 48.0
+offset_right = 184.0
+offset_bottom = 88.0
+
+[node name="ColorRect" type="ColorRect" parent="0/Control" unique_id=1994401806]
+layout_mode = 0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 32.0
+
+[node name="ColorRect2" type="ColorRect" parent="0/Control" unique_id=1924227653]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 32.0
+offset_bottom = 24.0
+
+[node name="ColorRect3" type="ColorRect" parent="0/Control" unique_id=1099806504]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -16.0
+offset_right = 64.0
+
+[node name="ColorRect4" type="ColorRect" parent="0/Control" unique_id=518755807]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 8.0
+offset_right = 64.0
+offset_bottom = 24.0
+
+[node name="ColorRect5" type="ColorRect" parent="0/Control" unique_id=106886859]
+layout_mode = 0
+offset_left = 80.0
+offset_top = -16.0
+offset_right = 96.0
+
+[node name="ColorRect6" type="ColorRect" parent="0/Control" unique_id=1750307442]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 24.0
+
+[node name="ColorRect7" type="ColorRect" parent="0/Control" unique_id=1480984485]
+layout_mode = 0
+offset_left = 112.0
+offset_top = -16.0
+offset_right = 128.0
+
+[node name="ColorRect8" type="ColorRect" parent="0/Control" unique_id=468294170]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 8.0
+offset_right = 128.0
+offset_bottom = 24.0
+
+[node name="ColorRect9" type="ColorRect" parent="0/Control" unique_id=967386265]
+layout_mode = 0
+offset_left = 144.0
+offset_top = -16.0
+offset_right = 160.0
+
+[node name="ColorRect10" type="ColorRect" parent="0/Control" unique_id=1213948961]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 8.0
+offset_right = 160.0
+offset_bottom = 24.0
+
+[node name="buy" type="Button" parent="0" unique_id=332782062]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 32.0
+offset_right = 248.0
+offset_bottom = 72.0
+
+[node name="Label" type="Label" parent="0/buy" unique_id=1580547306]
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 24.0
+text = "Upgrade"
+label_settings = SubResource("LabelSettings_0lol8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="price" type="Label" parent="0/buy" unique_id=200807967]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 72.0
+offset_bottom = 40.0
+text = "10$"
+label_settings = SubResource("LabelSettings_teuqg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="1" type="Panel" parent="." unique_id=1205317137]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 200.0
+offset_right = 310.0
+offset_bottom = 288.0
+
+[node name="Label" type="Label" parent="1" unique_id=1716600456]
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 24.0
+text = "lightning strike - Q"
+label_settings = SubResource("LabelSettings_m02ig")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="1" unique_id=1207636219]
+anchors_preset = 0
+offset_top = 48.0
+offset_right = 184.0
+offset_bottom = 88.0
+
+[node name="ColorRect" type="ColorRect" parent="1/Control" unique_id=1974696742]
+layout_mode = 0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 32.0
+
+[node name="ColorRect2" type="ColorRect" parent="1/Control" unique_id=722340898]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 32.0
+offset_bottom = 24.0
+
+[node name="ColorRect3" type="ColorRect" parent="1/Control" unique_id=166375021]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -16.0
+offset_right = 64.0
+
+[node name="ColorRect4" type="ColorRect" parent="1/Control" unique_id=386309311]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 8.0
+offset_right = 64.0
+offset_bottom = 24.0
+
+[node name="ColorRect5" type="ColorRect" parent="1/Control" unique_id=1750291585]
+layout_mode = 0
+offset_left = 80.0
+offset_top = -16.0
+offset_right = 96.0
+
+[node name="ColorRect6" type="ColorRect" parent="1/Control" unique_id=2037750527]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 24.0
+
+[node name="ColorRect7" type="ColorRect" parent="1/Control" unique_id=2077574577]
+layout_mode = 0
+offset_left = 112.0
+offset_top = -16.0
+offset_right = 128.0
+
+[node name="ColorRect8" type="ColorRect" parent="1/Control" unique_id=1412024498]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 8.0
+offset_right = 128.0
+offset_bottom = 24.0
+
+[node name="ColorRect9" type="ColorRect" parent="1/Control" unique_id=1187278339]
+layout_mode = 0
+offset_left = 144.0
+offset_top = -16.0
+offset_right = 160.0
+
+[node name="ColorRect10" type="ColorRect" parent="1/Control" unique_id=1455867096]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 8.0
+offset_right = 160.0
+offset_bottom = 24.0
+
+[node name="buy" type="Button" parent="1" unique_id=1664336243]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 32.0
+offset_right = 248.0
+offset_bottom = 72.0
+
+[node name="Label" type="Label" parent="1/buy" unique_id=239710845]
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 24.0
+text = "Unlock"
+label_settings = SubResource("LabelSettings_0lol8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="price" type="Label" parent="1/buy" unique_id=2115275499]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 72.0
+offset_bottom = 40.0
+text = "100$"
+label_settings = SubResource("LabelSettings_teuqg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2" type="Panel" parent="." unique_id=1598607395]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 296.0
+offset_right = 310.0
+offset_bottom = 384.0
+
+[node name="Label" type="Label" parent="2" unique_id=681624244]
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 24.0
+text = "Lightning ray - R"
+label_settings = SubResource("LabelSettings_m02ig")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="2" unique_id=550084475]
+anchors_preset = 0
+offset_top = 48.0
+offset_right = 184.0
+offset_bottom = 88.0
+
+[node name="ColorRect" type="ColorRect" parent="2/Control" unique_id=942927000]
+layout_mode = 0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 32.0
+
+[node name="ColorRect2" type="ColorRect" parent="2/Control" unique_id=1909894098]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 32.0
+offset_bottom = 24.0
+
+[node name="ColorRect3" type="ColorRect" parent="2/Control" unique_id=937241514]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -16.0
+offset_right = 64.0
+
+[node name="ColorRect4" type="ColorRect" parent="2/Control" unique_id=582499299]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 8.0
+offset_right = 64.0
+offset_bottom = 24.0
+
+[node name="ColorRect5" type="ColorRect" parent="2/Control" unique_id=1549969774]
+layout_mode = 0
+offset_left = 80.0
+offset_top = -16.0
+offset_right = 96.0
+
+[node name="ColorRect6" type="ColorRect" parent="2/Control" unique_id=1781737990]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 24.0
+
+[node name="ColorRect7" type="ColorRect" parent="2/Control" unique_id=1745427129]
+layout_mode = 0
+offset_left = 112.0
+offset_top = -16.0
+offset_right = 128.0
+
+[node name="ColorRect8" type="ColorRect" parent="2/Control" unique_id=1677462516]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 8.0
+offset_right = 128.0
+offset_bottom = 24.0
+
+[node name="ColorRect9" type="ColorRect" parent="2/Control" unique_id=2134126919]
+layout_mode = 0
+offset_left = 144.0
+offset_top = -16.0
+offset_right = 160.0
+
+[node name="ColorRect10" type="ColorRect" parent="2/Control" unique_id=646604214]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 8.0
+offset_right = 160.0
+offset_bottom = 24.0
+
+[node name="buy" type="Button" parent="2" unique_id=703149864]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 32.0
+offset_right = 248.0
+offset_bottom = 72.0
+
+[node name="Label" type="Label" parent="2/buy" unique_id=1834953320]
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 24.0
+text = "Unlock"
+label_settings = SubResource("LabelSettings_0lol8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="price" type="Label" parent="2/buy" unique_id=1335769817]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 72.0
+offset_bottom = 40.0
+text = "500$"
+label_settings = SubResource("LabelSettings_teuqg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="3" type="Panel" parent="." unique_id=2026899931]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 392.0
+offset_right = 318.0
+offset_bottom = 480.0
+
+[node name="Label" type="Label" parent="3" unique_id=507554067]
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 24.0
+text = "blahaj - generated coins"
+label_settings = SubResource("LabelSettings_m02ig")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="3" unique_id=24422373]
+anchors_preset = 0
+offset_top = 48.0
+offset_right = 184.0
+offset_bottom = 88.0
+
+[node name="ColorRect" type="ColorRect" parent="3/Control" unique_id=495463912]
+layout_mode = 0
+offset_left = 16.0
+offset_top = -16.0
+offset_right = 32.0
+
+[node name="ColorRect2" type="ColorRect" parent="3/Control" unique_id=493329399]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 32.0
+offset_bottom = 24.0
+
+[node name="ColorRect3" type="ColorRect" parent="3/Control" unique_id=1943625752]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -16.0
+offset_right = 64.0
+
+[node name="ColorRect4" type="ColorRect" parent="3/Control" unique_id=1038529300]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 8.0
+offset_right = 64.0
+offset_bottom = 24.0
+
+[node name="ColorRect5" type="ColorRect" parent="3/Control" unique_id=93671581]
+layout_mode = 0
+offset_left = 80.0
+offset_top = -16.0
+offset_right = 96.0
+
+[node name="ColorRect6" type="ColorRect" parent="3/Control" unique_id=1783174236]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 8.0
+offset_right = 96.0
+offset_bottom = 24.0
+
+[node name="ColorRect7" type="ColorRect" parent="3/Control" unique_id=258764061]
+layout_mode = 0
+offset_left = 112.0
+offset_top = -16.0
+offset_right = 128.0
+
+[node name="ColorRect8" type="ColorRect" parent="3/Control" unique_id=1487232248]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 8.0
+offset_right = 128.0
+offset_bottom = 24.0
+
+[node name="ColorRect9" type="ColorRect" parent="3/Control" unique_id=55250125]
+layout_mode = 0
+offset_left = 144.0
+offset_top = -16.0
+offset_right = 160.0
+
+[node name="ColorRect10" type="ColorRect" parent="3/Control" unique_id=2066918739]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 8.0
+offset_right = 160.0
+offset_bottom = 24.0
+
+[node name="buy" type="Button" parent="3" unique_id=793055917]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 32.0
+offset_right = 248.0
+offset_bottom = 72.0
+
+[node name="Label" type="Label" parent="3/buy" unique_id=176734078]
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 24.0
+text = "Unlock"
+label_settings = SubResource("LabelSettings_0lol8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="price" type="Label" parent="3/buy" unique_id=63494669]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 72.0
+offset_bottom = 40.0
+text = "100$"
+label_settings = SubResource("LabelSettings_teuqg")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,5 +1,5 @@
 extends CanvasLayer
-@onready var shop = $NinePatchRect
+@onready var shop = $shopDisplay
 @onready var boltStart = $Bolt
 
 func _ready() -> void:

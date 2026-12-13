@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://duk4jqf5uwa28" path="res://cooldown_ui.gd" id="3_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://xsmp3wgyc3ey" path="res://assets/icon lightning bolt .PNG" id="4_sweqy"]
 [ext_resource type="Texture2D" uid="uid://dvaop1ij8j2g3" path="res://assets/icon lighting rod.PNG" id="5_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://dl1po71cjng0d" path="res://assets/blahaj.PNG" id="6_2hs0m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
 size = Vector2(117, 115)
@@ -53,11 +54,19 @@ bg_color = Color(1, 1, 1, 0.78431374)
 
 [sub_resource type="LabelSettings" id="LabelSettings_onrkg"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sweqy"]
+bg_color = Color(1, 0, 0, 0.19607843)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dw050"]
 bg_color = Color(0, 0, 0, 0.19607843)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_onrkg"]
 bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sweqy"]
+font_size = 32
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
 
 [node name="player" type="CharacterBody2D" unique_id=1922053208 groups=["player"]]
 script = ExtResource("1_4flbx")
@@ -112,6 +121,12 @@ z_index = -1
 position = Vector2(32, 32)
 texture = ExtResource("4_sweqy")
 
+[node name="disabled" type="Panel" parent="cooldownUI/power0" unique_id=674839195]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sweqy")
+
 [node name="power1" type="Panel" parent="cooldownUI" unique_id=1042517072]
 offset_left = 608.0
 offset_top = 512.0
@@ -143,6 +158,12 @@ z_index = -1
 position = Vector2(32, 32)
 texture = ExtResource("5_2hs0m")
 
+[node name="disabled" type="Panel" parent="cooldownUI/power1" unique_id=2013230614]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_sweqy")
+
 [node name="cooldown" type="Panel" parent="cooldownUI" unique_id=393434297]
 visible = false
 offset_left = 128.0
@@ -157,4 +178,22 @@ offset_bottom = 16.0
 pivot_offset = Vector2(448, 0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_onrkg")
 
+[node name="coins" type="Label" parent="cooldownUI" unique_id=1623854248]
+offset_right = 192.0
+offset_bottom = 128.0
+text = "100$"
+label_settings = SubResource("LabelSettings_sweqy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Blahaj" type="Sprite2D" parent="cooldownUI" unique_id=1281248176]
+visible = false
+position = Vector2(1104, 47.99997)
+rotation = -0.6370986
+scale = Vector2(3.3380868, 2.3819666)
+texture = ExtResource("6_2hs0m")
+
+[node name="Timer" type="Timer" parent="cooldownUI/Blahaj" unique_id=1453380186]
+
 [connection signal="timeout" from="actionCooldown" to="." method="_on_action_cooldown_timeout"]
+[connection signal="timeout" from="cooldownUI/Blahaj/Timer" to="cooldownUI" method="_on_timer_timeout"]
