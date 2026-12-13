@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d1krj77rww1ti"]
+
+[ext_resource type="Texture2D" uid="uid://iuw88bd3deqj" path="res://assets/paper.PNG" id="1_m02ig"]
+[ext_resource type="Texture2D" uid="uid://b7aflf8pbihvn" path="res://assets/x.PNG" id="2_0lol8"]
+
+[node name="shopDisplay" type="NinePatchRect" unique_id=1986945684]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -422.0
+offset_right = 38.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("1_m02ig")
+
+[node name="X" type="TextureButton" parent="." unique_id=678856948]
+layout_mode = 0
+offset_left = -31.999992
+offset_top = 471.0
+offset_right = 32.000008
+offset_bottom = 535.0
+scale = Vector2(2.53125, 2.53125)
+texture_normal = ExtResource("2_0lol8")
