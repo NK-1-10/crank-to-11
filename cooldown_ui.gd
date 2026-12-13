@@ -2,6 +2,7 @@ extends CanvasLayer
 
 func _process(delta: float) -> void:
 	$coins.text = str(Global.money) + "$"
+	$deathBar/display.scale = Vector2(500/Global.enemies, 1)
 
 func _ready() -> void:
 	Signals.unlockedSkill.connect(unlockSkill)
@@ -37,4 +38,4 @@ func powerCooldown(powerID, time):
 	insidePanel.visible = false
 
 func _on_timer_timeout() -> void:
-	Global.money += 10
+	Global.money += UpgradeStats.stats[3][Global.levels[3]]

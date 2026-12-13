@@ -67,7 +67,7 @@ animations = [{
 script = ExtResource("1_0xm2m")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1982540931]
-scroll_scale = Vector2(0.5, 0.5)
+scroll_scale = Vector2(0.25, 0.25)
 repeat_size = Vector2(800, 0)
 autoscroll = Vector2(-20, -20)
 
@@ -206,6 +206,18 @@ position = Vector2(4, 373)
 
 [node name="destructibleBlock" parent="." unique_id=1937307500 instance=ExtResource("14_w48qg")]
 position = Vector2(-216, 16)
+
+[node name="destructibleBlock3" parent="." unique_id=56351427 instance=ExtResource("14_w48qg")]
+position = Vector2(176, 368)
+
+[node name="destructibleBlock4" parent="." unique_id=735429185 instance=ExtResource("14_w48qg")]
+position = Vector2(1344, -168)
+
+[node name="destructibleBlock5" parent="." unique_id=422673359 instance=ExtResource("14_w48qg")]
+position = Vector2(104, 896)
+
+[node name="destructibleBlock6" parent="." unique_id=2141864606 instance=ExtResource("14_w48qg")]
+position = Vector2(616, -264)
 
 [node name="destructibleBlock2" parent="." unique_id=590198495 instance=ExtResource("14_w48qg")]
 position = Vector2(328, -264)

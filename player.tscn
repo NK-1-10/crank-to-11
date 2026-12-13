@@ -68,6 +68,9 @@ font_size = 32
 outline_size = 8
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hs0m"]
+bg_color = Color(1, 1, 1, 1)
+
 [node name="player" type="CharacterBody2D" unique_id=1922053208 groups=["player"]]
 script = ExtResource("1_4flbx")
 
@@ -194,6 +197,18 @@ scale = Vector2(3.3380868, 2.3819666)
 texture = ExtResource("6_2hs0m")
 
 [node name="Timer" type="Timer" parent="cooldownUI/Blahaj" unique_id=1453380186]
+
+[node name="deathBar" type="Panel" parent="cooldownUI" unique_id=1419277044]
+offset_left = 256.0
+offset_top = 48.0
+offset_right = 896.0
+offset_bottom = 64.0
+
+[node name="display" type="Panel" parent="cooldownUI/deathBar" unique_id=1521241865]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 16.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_2hs0m")
 
 [connection signal="timeout" from="actionCooldown" to="." method="_on_action_cooldown_timeout"]
 [connection signal="timeout" from="cooldownUI/Blahaj/Timer" to="cooldownUI" method="_on_timer_timeout"]
