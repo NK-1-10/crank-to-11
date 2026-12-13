@@ -3,6 +3,8 @@ extends Node
 var money = 0
 var play_tutorial = true
 
+var levels = [1, 0, 0, 0]
+
 func restart():
 	money = 0
 	
