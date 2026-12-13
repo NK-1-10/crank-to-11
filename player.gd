@@ -119,9 +119,9 @@ func enemiesSpawnAround():
 	var y = sqrt(pow(1000, 2) - pow(x, 2)) * ydir
 	newEnemy.global_position = global_position + Vector2(x, y)
 	get_parent().add_child(newEnemy)
-	enemyRespawnTime = 1 - (spawned/1000)
+	enemyRespawnTime = 1 - (spawned/300)
 	
-	$enemyTImer.start(clamp(enemyRespawnTime, 0.002, 1))
+	$enemyTImer.start(clamp(enemyRespawnTime, 0.0002, 1))
 
 func _on_enemy_t_imer_timeout() -> void:
 	enemiesSpawnAround()
