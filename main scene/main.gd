@@ -60,15 +60,21 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 
 var dead = false
-func ending():
-	var endings = ["All you needed to do was get rid of the ghosts!", "No more powers for you.", "Get down!", "Get out! We'll find someone else to do the job"]
-	var roll = randi_range(0, endings.size() - 1)
+func ending(how):
+	var roll
+	var endingsGhost = ["All you needed to do was get rid of the ghosts!", "No more powers for you.", "Get down!", "Get out! We'll find someone else to do the job"]
+	var endings11 = ["Can't let all that power get to your head.", "No. This cannot be. You musn't get stronger.", "Sit down!", "Seems you've forgotten that we serve for the people, not power"]
+	roll = randi_range(0, endingsGhost.size() - 1)
+	var t
+	if how == "ghosts":
+		t = endingsGhost[roll]
+	else: t = endings11[roll]
 	var tween = create_tween()
 	var tween2 = create_tween()
 	tween.tween_property(hera, "position", Vector2(950, 470), 0.7)
 	tween2.tween_property(txt_paper, "position", Vector2(449, 8.621), 0.7)
 	await tween.finished
-	await Global.Typewriter("Hera -", endings[roll], header, text_area)
+	await Global.Typewriter("Hera -", t, header, text_area)
 	var tween4 = create_tween()
 	tween4.tween_property(txt_paper, "position", Vector2(-23, 8.621), 0.7)
 	await tween4.finished
