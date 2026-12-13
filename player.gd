@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
-const speed = 60
-const deceleration = 30
-const maxSpeed = 200
-@export var boltSpeed = 200
+const speed = 50
+const deceleration = 15
+const maxSpeed = 750
+@export var boltSpeed = 600
 
 @onready var cooldownUI = $cooldownUI
 
@@ -18,12 +18,12 @@ func _physics_process(delta: float) -> void:
 	var dir = Vector2(dirX, dirY).normalized()
 	
 	if dir.x != 0:
-		velocity.x += clamp(dir.x * speed, -maxSpeed, maxSpeed)
+		velocity.x = clamp(velocity.x + dir.x * speed, -maxSpeed, maxSpeed)
 	else:
 		velocity.x = move_toward(velocity.x, 0, deceleration)
 	
 	if dir.y != 0:
-		velocity.y += clamp(dir.y * speed, -maxSpeed, maxSpeed)
+		velocity.y = clamp(velocity.y + dir.y * speed, -maxSpeed, maxSpeed)
 	else:
 		velocity.y = move_toward(velocity.y, 0, deceleration)
 	

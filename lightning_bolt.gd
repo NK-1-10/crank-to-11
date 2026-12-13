@@ -22,5 +22,18 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	
 	explode()
 
+var exploded = false
+
 func explode():
+	if exploded: return
+	exploded = true
+	$CPUParticles2D.emitting = true
+	$Sprite2D.visible = false
+	velocity = Vector2.ZERO
+	var newRectShape = RectangleShape2D.new()
+	newRectShape.size = Vector2(64, 64)
+	$Area2D/CollisionShape2D.set_deferred("shape", newRectShape)
+	await get_tree().create_timer(0.2).timeout
+	$Area2D.queue_free()
+	await get_tree().create_timer(0.8).timeout
 	queue_free()

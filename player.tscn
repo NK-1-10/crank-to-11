@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://de6000w3c8k5n" path="res://player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://bfgtxhb6fmo5u" path="res://assets/zeus.PNG" id="2_onrkg"]
 [ext_resource type="Script" uid="uid://duk4jqf5uwa28" path="res://cooldown_ui.gd" id="3_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://xsmp3wgyc3ey" path="res://assets/icon lightning bolt .PNG" id="4_sweqy"]
+[ext_resource type="Texture2D" uid="uid://dvaop1ij8j2g3" path="res://assets/icon lighting rod.PNG" id="5_2hs0m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sh265"]
 size = Vector2(117, 115)
@@ -43,10 +45,16 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1jxqw"]
+bg_color = Color(0, 0, 0, 0.19607843)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i3pqv"]
 bg_color = Color(1, 1, 1, 0.78431374)
 
 [sub_resource type="LabelSettings" id="LabelSettings_onrkg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dw050"]
+bg_color = Color(0, 0, 0, 0.19607843)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_onrkg"]
 bg_color = Color(1, 1, 1, 1)
@@ -67,6 +75,7 @@ frame_progress = 0.5267199
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1104832694]
+zoom = Vector2(0.5, 0.5)
 position_smoothing_enabled = true
 
 [node name="cooldownUI" type="CanvasLayer" parent="." unique_id=1308673797]
@@ -77,6 +86,7 @@ offset_left = 480.0
 offset_top = 512.0
 offset_right = 544.0
 offset_bottom = 576.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1jxqw")
 
 [node name="Panel" type="Panel" parent="cooldownUI/power0" unique_id=1043086765]
 visible = false
@@ -97,11 +107,17 @@ label_settings = SubResource("LabelSettings_onrkg")
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="IconLightningBolt" type="Sprite2D" parent="cooldownUI/power0" unique_id=727248284]
+z_index = -1
+position = Vector2(32, 32)
+texture = ExtResource("4_sweqy")
+
 [node name="power1" type="Panel" parent="cooldownUI" unique_id=1042517072]
 offset_left = 608.0
 offset_top = 512.0
 offset_right = 672.0
 offset_bottom = 576.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dw050")
 
 [node name="Panel" type="Panel" parent="cooldownUI/power1" unique_id=585008929]
 visible = false
@@ -121,6 +137,11 @@ text = "R"
 label_settings = SubResource("LabelSettings_onrkg")
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="IconLightingRod" type="Sprite2D" parent="cooldownUI/power1" unique_id=704149655]
+z_index = -1
+position = Vector2(32, 32)
+texture = ExtResource("5_2hs0m")
 
 [node name="cooldown" type="Panel" parent="cooldownUI" unique_id=393434297]
 visible = false
