@@ -3,6 +3,7 @@ extends NinePatchRect
 var prices = [30, 100, 500, 100]
 
 func _ready() -> void:
+	await get_tree().create_timer(1).timeout
 	setColors()
 	
 	for i in get_children():
