@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://ckkjgcg7of2wh"]
+
+[ext_resource type="Script" uid="uid://c17tapkv0gs5x" path="res://ending.gd" id="1_dmh3q"]
+[ext_resource type="Texture2D" uid="uid://bsuw6t38ofyef" path="res://assets/cloud2.PNG" id="1_fsb5k"]
+[ext_resource type="Texture2D" uid="uid://diwla77mka45h" path="res://assets/gods.PNG" id="3_iggq8"]
+[ext_resource type="Texture2D" uid="uid://0h14k14mw5ba" path="res://assets/hera slipper.PNG" id="4_4jooh"]
+[ext_resource type="Texture2D" uid="uid://b245ephwgtxcp" path="res://assets/bolt.PNG" id="5_k7rdy"]
+
+[sub_resource type="Gradient" id="Gradient_1bvp3"]
+offsets = PackedFloat32Array(0, 0.5391566, 0.9909639)
+colors = PackedColorArray(0.45440805, 0.6534207, 0.9222524, 1, 0.41164464, 0.57210946, 0.87862796, 1, 0.46898663, 0.7724356, 0.9795485, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_j14t3"]
+gradient = SubResource("Gradient_1bvp3")
+fill_from = Vector2(0.4978261, 0)
+fill_to = Vector2(0.51521736, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jooh"]
+atlas = ExtResource("3_iggq8")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7rdy"]
+atlas = ExtResource("3_iggq8")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sy8ce"]
+atlas = ExtResource("3_iggq8")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvbhr"]
+atlas = ExtResource("3_iggq8")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m7rhh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jooh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7rdy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sy8ce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvbhr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iggq8"]
+atlas = ExtResource("3_iggq8")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7rhh"]
+atlas = ExtResource("3_iggq8")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2dv3"]
+atlas = ExtResource("3_iggq8")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0t84q"]
+atlas = ExtResource("3_iggq8")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a2d7o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iggq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7rhh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2dv3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0t84q")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="ending" type="CanvasLayer" unique_id=1556084886]
+script = ExtResource("1_dmh3q")
+
+[node name="sky" type="CanvasLayer" parent="." unique_id=1064819116]
+layer = -10
+
+[node name="TextureRect" type="TextureRect" parent="sky" unique_id=1940177546]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_j14t3")
+
+[node name="credits" type="VBoxContainer" parent="." unique_id=1463021121]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -103.0
+offset_top = -19.0
+offset_right = -63.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="creator cloud" type="Sprite2D" parent="credits" unique_id=469326202]
+position = Vector2(132.99998, 487.99994)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("1_fsb5k")
+
+[node name="headig" type="Label" parent="credits/creator cloud" unique_id=680167141]
+offset_left = -49.142853
+offset_top = -5.42858
+offset_right = 19.857147
+offset_bottom = 17.57142
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "creators"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="txt" type="Label" parent="credits/creator cloud" unique_id=2041494259]
+offset_left = -86.0
+offset_top = 23.999996
+offset_right = 60.0
+offset_bottom = 201.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "Duc_k
+fireadis
+Miks
+Niko__O_0
+"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="creator cloud2" type="Sprite2D" parent="credits" unique_id=1728473757]
+position = Vector2(132.99998, 876.9999)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("1_fsb5k")
+
+[node name="headig" type="Label" parent="credits/creator cloud2" unique_id=1076135056]
+offset_left = -49.142853
+offset_top = -5.42858
+offset_right = 19.857147
+offset_bottom = 17.57142
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "art"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="txt2" type="Label" parent="credits/creator cloud2" unique_id=842705732]
+offset_left = -86.28571
+offset_top = 24.571426
+offset_right = 59.714287
+offset_bottom = 201.57143
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "Niko__O_0"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="creator cloud3" type="Sprite2D" parent="credits" unique_id=825922296]
+position = Vector2(132.99998, 1103)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("1_fsb5k")
+
+[node name="headig" type="Label" parent="credits/creator cloud3" unique_id=23040532]
+offset_left = -49.142853
+offset_top = -5.42858
+offset_right = 19.857147
+offset_bottom = 17.57142
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "sound"
+horizontal_alignment = 1
+
+[node name="txt2" type="Label" parent="credits/creator cloud3" unique_id=432795942]
+offset_left = -86.28571
+offset_top = 24.571426
+offset_right = 59.714287
+offset_bottom = 45.71428
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 10
+text = "whatever we find"
+horizontal_alignment = 1
+
+[node name="zeus" type="AnimatedSprite2D" parent="." unique_id=1025144118]
+position = Vector2(170.00003, 498)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_m7rhh")
+autoplay = "default"
+
+[node name="hera" type="AnimatedSprite2D" parent="." unique_id=1858924985]
+position = Vector2(900, 218)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_a2d7o")
+autoplay = "default"
+
+[node name="HeraSlipper" type="Sprite2D" parent="." unique_id=2006826210]
+position = Vector2(997, 450)
+scale = Vector2(3, 3)
+texture = ExtResource("4_4jooh")
+
+[node name="Bolt" type="Sprite2D" parent="." unique_id=997273500]
+position = Vector2(234, 319)
+scale = Vector2(5, 5)
+texture = ExtResource("5_k7rdy")
