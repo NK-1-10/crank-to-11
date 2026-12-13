@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 var dmg = 1
+var split = false
 
 func _physics_process(delta: float) -> void:
 	move_and_slide()
@@ -24,9 +25,19 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 var exploded = false
 
+var lightningBoltScene = preload("res://lightningBolt.tscn")
 func explode():
 	if exploded: return
 	exploded = true
+	if(split):
+		for i in 8:
+			var newLightningBolt:CharacterBody2D = lightningBoltScene.instantiate()
+			get_parent().add_child(newLightningBolt)
+			newLightningBolt.global_position = global_position
+			newLightningBolt.dmg = dmg
+			newLightningBolt.velocity = velocity.rotated(0.8 * i)
+			newLightningBolt.rotate(0.8 * i)
+	
 	$CPUParticles2D.emitting = true
 	$Sprite2D.visible = false
 	velocity = Vector2.ZERO

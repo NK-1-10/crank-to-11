@@ -2,7 +2,8 @@ extends Area2D
 
 var dmg = 1
 
-func strike(size, dmg):
+func strike(size, dmg, scale):
+	self.scale = Vector2(scale, scale)
 	var newTween = create_tween()
 	newTween.tween_property($Sprite2D, "position", Vector2.ZERO, 0.1)
 	newTween.play()

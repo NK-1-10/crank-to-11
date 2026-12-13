@@ -41,13 +41,17 @@ func _input(event: InputEvent) -> void:
 	
 	if event.is_action_pressed("Click"):
 		onCooldown = true
-		var mousePos = get_global_mouse_position()
-		var newBolt: CharacterBody2D = lightningBoltScene.instantiate()
-		newBolt.global_position = global_position
-		newBolt.look_at(mousePos)
-		newBolt.velocity = newBolt.global_position.direction_to(mousePos) * boltSpeed
-		get_parent().add_child(newBolt)
-		startCooldown(0.3)
+		var stats = UpgradeStats.stats[0][Global.levels[0]]
+		for i in stats["amount"]:
+			var mousePos = get_global_mouse_position()
+			var newBolt: CharacterBody2D = lightningBoltScene.instantiate()
+			newBolt.dmg = stats["dmg"]
+			newBolt.split = stats["split"]
+			newBolt.global_position = global_position
+			newBolt.look_at(mousePos)
+			newBolt.velocity = newBolt.global_position.direction_to(mousePos).rotated(randf_range(-0.3, 0.3)) * stats["speed"]
+			get_parent().add_child(newBolt)
+			startCooldown(0.3)
 	
 	if event.is_action_pressed("Q"):
 		usePower(0)
@@ -66,11 +70,13 @@ func usePower(powerID):
 var thunderScene = preload("res://thunder_strike.tscn")
 
 func thunder(powerID):
-	var newThunderScene = thunderScene.instantiate()
-	var globalMousePos = get_global_mouse_position()
-	newThunderScene.global_position = globalMousePos
-	get_parent().add_child(newThunderScene)
-	newThunderScene.strike(200, 1)
+	var stats = UpgradeStats.stats[1][Global.levels[1]]
+	for i in stats["amount"]:
+		var newThunderScene = thunderScene.instantiate()
+		var globalMousePos = get_global_mouse_position()
+		newThunderScene.global_position = globalMousePos + Vector2(randf_range(-30, 30), randf_range(-30, 30))
+		get_parent().add_child(newThunderScene)
+		newThunderScene.strike(stats["range"], stats["dmg"], stats["scale"])
 	
 	await get_tree().create_timer(1).timeout
 	
@@ -79,10 +85,13 @@ func thunder(powerID):
 var rayScene = preload("res://lightning_beam.tscn")
 
 func ray(powerID):
-	var newRay = rayScene.instantiate()
-	get_parent().add_child(newRay)
-	newRay.global_position = global_position
-	newRay.shoot(1)
+	var stats = UpgradeStats.stats[2][Global.levels[2]]
+	for i in stats["amount"]:
+		var newRay = rayScene.instantiate()
+		newRay.scale = Vector2(stats["scale"], stats["scale"])
+		get_parent().add_child(newRay)
+		newRay.global_position = global_position
+		newRay.shoot(stats["dmg"], randf_range(0, 3.14) * i)
 	
 	await get_tree().create_timer(1).timeout
 	
@@ -94,3 +103,25 @@ func startCooldown(time):
 
 func _on_action_cooldown_timeout() -> void:
 	onCooldown = false
+
+var enemyScene = preload("res://enemy.tscn")
+var enemyRespawnTime = 1
+var spawned = 0
+
+func enemiesSpawnAround():
+	var newEnemy = enemyScene.instantiate()
+	spawned += 1
+	Global.enemies += 1
+	var x = randi_range(-600, 600)
+	var ydir = randi_range(-1, 1)
+	while ydir == 0:
+		ydir = randi_range(-1, 1)
+	var y = sqrt(pow(1000, 2) - pow(x, 2)) * ydir
+	newEnemy.global_position = global_position + Vector2(x, y)
+	get_parent().add_child(newEnemy)
+	enemyRespawnTime = 1 - (spawned/1000)
+	
+	$enemyTImer.start(clamp(enemyRespawnTime, 0.002, 1))
+
+func _on_enemy_t_imer_timeout() -> void:
+	enemiesSpawnAround()
