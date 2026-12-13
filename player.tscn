@@ -84,7 +84,7 @@ frame_progress = 0.5267199
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1104832694]
-zoom = Vector2(0.5, 0.5)
+zoom = Vector2(0.8, 0.8)
 position_smoothing_enabled = true
 
 [node name="cooldownUI" type="CanvasLayer" parent="." unique_id=1308673797]
@@ -188,9 +188,9 @@ vertical_alignment = 1
 
 [node name="Blahaj" type="Sprite2D" parent="cooldownUI" unique_id=1281248176]
 visible = false
-position = Vector2(1104, 47.99997)
+position = Vector2(1078.0001, 76.99999)
 rotation = -0.6370986
-scale = Vector2(3.3380868, 2.3819666)
+scale = Vector2(4.7568727, 3.353273)
 texture = ExtResource("6_2hs0m")
 
 [node name="Timer" type="Timer" parent="cooldownUI/Blahaj" unique_id=1453380186]

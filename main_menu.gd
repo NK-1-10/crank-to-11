@@ -51,3 +51,7 @@ func _on_check_box_toggled(toggled_on: bool) -> void:
 	if toggled_on :
 		Global.play_tutorial = false
 	else: Global.play_tutorial = true
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
