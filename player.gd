@@ -126,8 +126,8 @@ func enemiesSpawnAround():
 	
 	if Global.enemies >= 150:
 		get_parent().ending("ghosts")
-	
-	$enemyTImer.start(clamp(enemyRespawnTime, 0.0002, 1))
+	else:
+		$enemyTImer.start(clamp(enemyRespawnTime, 0.0002, 1))
 
 func _on_enemy_t_imer_timeout() -> void:
 	enemiesSpawnAround()

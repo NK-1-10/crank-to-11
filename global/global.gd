@@ -9,7 +9,8 @@ var levels = [1, 0, 0, 0]
 
 func restart():
 	money = 0
-	
+	levels = [1, 0, 0, 0]
+
 var waiting_for_space = false
 
 var breakT = 0.3

@@ -10,6 +10,7 @@ func _ready() -> void:
 	while(true):
 		$Sprite2D.scale -= Vector2(0.025, 0.025)
 		if $Sprite2D.scale.x <= 1: explode()
+		if !get_tree(): return
 		await get_tree().create_timer(0.1).timeout
 
 func _on_area_2d_area_entered(area: Area2D) -> void:

@@ -35,7 +35,7 @@ func buyUpgrade(id, btn):
 		btn.get_child(0).text = "max level"
 		btn.disabled = true
 	else:
-		prices[id] *= 1.5
+		prices[id] = int(prices[id] * 1.5)
 		btn.get_child(0).text = "upgrade"
 		btn.get_child(1).text = str(prices[id]) + "$"
 	

@@ -7,6 +7,7 @@ var canPressE = false
 signal next_line
 var hSlipper =  preload("res://slipper.tscn")
 func _ready() -> void:
+	Global.restart()
 	player.process_mode = Node.PROCESS_MODE_DISABLED ; enemy.visible = false
 	enemy.process_mode = Node.PROCESS_MODE_DISABLED ; $deathscreen.visible = false
 	$E.visible = false ; hera.position = Vector2(950, 770) 
@@ -78,8 +79,8 @@ func ending(how):
 	var tween4 = create_tween()
 	tween4.tween_property(txt_paper, "position", Vector2(-23, 8.621), 0.7)
 	await tween4.finished
-	player.process_mode = Node.PROCESS_MODE_INHERIT ; enemy.visible = true
-	enemy.process_mode = Node.PROCESS_MODE_INHERIT
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+	#enemy.process_mode = Node.PROCESS_MODE_INHERIT
 	var throw_time = 1.5
 
 	while not dead:
@@ -102,8 +103,8 @@ func dying():
 	if dead:
 		return
 	dead = true ; $deathscreen.visible = true
-	player.process_mode = Node.PROCESS_MODE_DISABLED ; enemy.visible = false
-	enemy.process_mode = Node.PROCESS_MODE_DISABLED
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	#enemy.process_mode = Node.PROCESS_MODE_DISABLED
 	await get_tree().create_timer(5).timeout 
 	$deathscreen.visible = false
 	await get_tree().create_timer(0.23).timeout 
