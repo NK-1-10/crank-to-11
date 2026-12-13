@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://ckkjgcg7of2wh"]
+[gd_scene format=3 uid="uid://dl32jcq80n4a0"]
 
 [ext_resource type="Script" uid="uid://c17tapkv0gs5x" path="res://ending.gd" id="1_dmh3q"]
 [ext_resource type="Texture2D" uid="uid://bsuw6t38ofyef" path="res://assets/cloud2.PNG" id="1_fsb5k"]
@@ -140,7 +140,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 10
 text = "Duc_k
 fireadis
-Miks
+mikssstter
 Niko__O_0
 "
 horizontal_alignment = 1
