@@ -17,7 +17,7 @@ func _ready() -> void:
 	everything.position=everything.global_position
 	spin(bolt) ; spin(slipper)
 	var tween = create_tween()
-	tween.tween_property(everything, "position:y", -2000, 8)
+	tween.tween_property(everything, "position:y", -1800, 10)
 	await tween.finished
 	for t in spin_tweens:
 		t.kill()

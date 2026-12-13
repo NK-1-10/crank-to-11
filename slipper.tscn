@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b3ts3paukj5u4"]
+
+[ext_resource type="Script" uid="uid://crjm8hodrqqe5" path="res://slipper.gd" id="1_adu8x"]
+[ext_resource type="Texture2D" uid="uid://0h14k14mw5ba" path="res://assets/hera slipper.PNG" id="1_sehq2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sehq2"]
+radius = 26.076809
+
+[node name="slipper" type="CharacterBody2D" unique_id=946819614]
+script = ExtResource("1_adu8x")
+
+[node name="HeraSlipper" type="Sprite2D" parent="." unique_id=812397912]
+texture = ExtResource("1_sehq2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=98357420]
+shape = SubResource("CircleShape2D_sehq2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1774588034]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1207076885]
+shape = SubResource("CircleShape2D_sehq2")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
